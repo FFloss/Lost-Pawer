@@ -2,79 +2,116 @@
 using UnityEngine;
 using System.Collections;
 
+[System.Serializable]
+public class EnemySpawnType
+{
+    public string enemyName;
+    public GameObject enemyPrefab;
+
+    [Header("Spawn Settings")]
+    public float spawnInterval = 3f;
+    public int enemiesPerWave = 3;
+    public int enemiesIncreasePerWave = 1;
+
+    [Header("Health Settings")]
+    public int startingHealth = 100;
+    public int healthIncreasePerWave = 10;
+}
+
 public class EnemySpawner : MonoBehaviour
 {
-    public GameObject enemyPrefab;
     public EnemyPath enemyPath;
 
-    public float spawnInterval = 3f;
-    public int maxEnemies = 10;
+    [Header("Enemy Types")]
+    public EnemySpawnType[] enemyTypes;
 
-    [Header("Enemy Health Scaling")]
-    public int startingEnemyHealth = 100;
-    public int healthIncreasePerWave = 10;
+    [Header("Wave Settings")]
+    public float timeBetweenWaves = 20f;
 
-    private int spawnedEnemies = 0;
-    private int currentEnemyHealth;
     private int currentWave = 1;
+    private bool spawning = false;
 
     void Start()
     {
-        currentEnemyHealth = startingEnemyHealth;
-        StartCoroutine(SpawnEnemies());
+        StartCoroutine(SpawnWaves());
     }
 
-    IEnumerator SpawnEnemies()
+    IEnumerator SpawnWaves()
     {
         while (true)
         {
-            if (spawnedEnemies < maxEnemies)
+            spawning = true;
+
+            Debug.Log("Wave " + currentWave + " Started!");
+
+            int remainingSpawners = enemyTypes.Length;
+
+            foreach (EnemySpawnType type in enemyTypes)
             {
-                SpawnEnemy();
-                spawnedEnemies++;
-
-                yield return new WaitForSeconds(spawnInterval);
+                StartCoroutine(SpawnEnemyType(type, () =>
+                {
+                    remainingSpawners--;
+                }));
             }
-            else
+
+            while (remainingSpawners > 0)
             {
-                Debug.Log("Wave " + currentWave + " Completed!");
-
-                yield return new WaitForSeconds(20f);
-
-                spawnedEnemies = 0;
-                maxEnemies++;
-                currentWave++;
-
-                currentEnemyHealth += healthIncreasePerWave;
-
-                Debug.Log("Wave " + currentWave +
-                          " Enemy HP: " + currentEnemyHealth);
+                yield return null;
             }
+
+            spawning = false;
+
+            Debug.Log("Wave " + currentWave + " Completed!");
+
+            yield return new WaitForSeconds(timeBetweenWaves);
+
+            currentWave++;
         }
     }
 
-    void SpawnEnemy()
+    IEnumerator SpawnEnemyType(EnemySpawnType type, System.Action onComplete)
     {
-        if (enemyPrefab == null || enemyPath == null ||
-            enemyPath.points.Length == 0)
+        if (type.enemyPrefab == null)
+        {
+            onComplete?.Invoke();
+            yield break;
+        }
+
+        int totalEnemies = type.enemiesPerWave +
+            (currentWave - 1) * type.enemiesIncreasePerWave;
+
+        for (int i = 0; i < totalEnemies; i++)
+        {
+            SpawnEnemy(type);
+
+            yield return new WaitForSeconds(type.spawnInterval);
+        }
+
+        onComplete?.Invoke();
+    }
+
+    void SpawnEnemy(EnemySpawnType type)
+    {
+        if (enemyPath == null || enemyPath.points.Length == 0)
             return;
 
         GameObject enemy = Instantiate(
-            enemyPrefab,
+            type.enemyPrefab,
             enemyPath.points[0].position,
             Quaternion.identity
         );
 
-        // Set enemy health for this wave
+        int enemyHealth = type.startingHealth +
+            (currentWave - 1) * type.healthIncreasePerWave;
+
         EnemyHealth health = enemy.GetComponent<EnemyHealth>();
 
         if (health != null)
         {
-            health.SetHealth(currentEnemyHealth);
+            health.SetHealth(enemyHealth);
         }
 
-        EnemyMovement movement =
-            enemy.GetComponent<EnemyMovement>();
+        EnemyMovement movement = enemy.GetComponent<EnemyMovement>();
 
         if (movement != null)
         {

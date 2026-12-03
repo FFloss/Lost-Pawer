@@ -7,6 +7,9 @@ public class GoldManager : MonoBehaviour
     public static GoldManager Instance;
 
     public int gold = 250;
+
+    public int totalGoldCollected = 0;
+
     public TMP_Text goldText;
 
     void Awake()
@@ -18,6 +21,8 @@ public class GoldManager : MonoBehaviour
     public void AddGold(int amount)
     {
         gold += amount;
+
+        totalGoldCollected += amount;
 
         UpdateGoldUI();
 

@@ -6,11 +6,17 @@ public class MainMenu : MonoBehaviour
     public void PlayGame()
     {
         SceneManager.LoadScene("Level1");
+        Time.timeScale = 1f;
     }
 
-    public void OpenShop()
+    public void ScoreBoardScene()
     {
-        SceneManager.LoadScene("ShopScene");
+        SceneManager.LoadScene("ScoreBoardScene");
+    }
+
+    public void MainMenuScene()
+    {
+        SceneManager.LoadScene("MainMenuScene");
     }
 
     public void ExitGame()
