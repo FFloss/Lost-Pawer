@@ -236,7 +236,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe9979cd0171477459dc2148e27e1c9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tower
-  attackRange: 5
-  fireRate: 1
+  towerTypeId: 0
+  currentTier: 1
+  maxTier: 4
+  upgradeCosts: 4b0000002c010000bc020000e2040000
+  damageByTier: 0a000000140000002800000032000000
+  rangeByTier:
+  - 3
+  - 4
+  - 5
+  - 6
+  fireIntervalByTier:
+  - 1
+  - 1
+  - 0.8
+  - 1
   projectilePrefab: {fileID: 3343764640356205540, guid: ca37d55d0c0069943b7440ccf8dab28a, type: 3}
   firePoint: {fileID: 2202294382863023473}
+  totalGoldSpent: 0
+  sellRefundPercent: 70

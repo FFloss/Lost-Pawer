@@ -24,8 +24,7 @@ public class EnemyHealth : MonoBehaviour
 
     void Die()
     {
-        // 1 gold for every 10 maximum HP
-        int goldReward = Mathf.CeilToInt(maxHealth / 10f);
+        int goldReward = Mathf.CeilToInt(maxHealth / 1f);
 
         if (GoldManager.Instance != null)
         {

@@ -41,12 +41,10 @@ public class EnemySpawner : MonoBehaviour
 
                 yield return new WaitForSeconds(20f);
 
-                // Prepare next wave
                 spawnedEnemies = 0;
                 maxEnemies++;
                 currentWave++;
 
-                // Increase enemy HP by 10
                 currentEnemyHealth += healthIncreasePerWave;
 
                 Debug.Log("Wave " + currentWave +
