@@ -12,6 +12,9 @@ public class BaseHealth : MonoBehaviour
     public GameObject loseScreen;
     public TMP_Text totalGoldText;
 
+    [Header("Leaderboard")]
+    public UGSRankingManager rankingManager;
+
     private bool isDestroyed = false;
 
     void Start()
@@ -48,22 +51,34 @@ public class BaseHealth : MonoBehaviour
     }
 
 
-    void PlayerLose()
+
+    async void PlayerLose()
     {
         isDestroyed = true;
 
         if (loseScreen != null)
             loseScreen.SetActive(true);
 
-        if (totalGoldText != null &&
-            GoldManager.Instance != null)
+        int totalGold = 0;
+
+        if (GoldManager.Instance != null)
+        {
+            totalGold = GoldManager.Instance.totalGoldCollected;
+        }
+
+        if (totalGoldText != null)
         {
             totalGoldText.text =
-                "Total Gold Collected: " +
-                GoldManager.Instance.totalGoldCollected;
+                "Total Gold Collected: " + totalGold;
         }
 
         Time.timeScale = 0f;
+
+        if (rankingManager != null)
+        {
+            await rankingManager.SubmitScoreAsync(totalGold);
+        }
     }
+
 
 }
