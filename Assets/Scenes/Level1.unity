@@ -3531,6 +3531,7 @@ MonoBehaviour:
   healthText: {fileID: 1584999358}
   loseScreen: {fileID: 675600699}
   totalGoldText: {fileID: 1546972137}
+  leaderboardId: High_Score
 --- !u!1 &846573287
 GameObject:
   m_ObjectHideFlags: 0
