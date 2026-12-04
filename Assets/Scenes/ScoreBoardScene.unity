@@ -1485,7 +1485,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -2.850006, y: -1.1998291}
+  m_AnchoredPosition: {x: -2.850006, y: -1.1990967}
   m_SizeDelta: {x: -21.300014, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &817386633
@@ -2327,50 +2327,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1318450948}
   m_CullTransparentMesh: 1
---- !u!1 &1370424323
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1370424325}
-  - component: {fileID: 1370424324}
-  m_Layer: 0
-  m_Name: AuthenTest
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1370424324
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1370424323}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 84f8df5290a857e40aadfc2644a4a839, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AuthenticationTestManager
---- !u!4 &1370424325
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1370424323}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.00751, y: 20.04462, z: -28.67186}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1404312344
 GameObject:
   m_ObjectHideFlags: 0
@@ -2587,7 +2543,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1318450949}
   m_Direction: 2
   m_Value: 0
-  m_Size: 0.99999666
+  m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -3045,4 +3001,3 @@ SceneRoots:
   - {fileID: 926560696}
   - {fileID: 1904578661}
   - {fileID: 496602651}
-  - {fileID: 1370424325}
