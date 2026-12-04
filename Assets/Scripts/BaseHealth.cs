@@ -1,11 +1,11 @@
-
 using UnityEngine;
 using TMPro;
+using Unity.Services.Leaderboards;
 
 public class BaseHealth : MonoBehaviour
 {
-    public int maxHealth = 1000;
-    public int health = 1000;
+    public int maxHealth = 100;
+    public int health = 100;
 
     [Header("UI")]
     public TMP_Text healthText;
@@ -13,7 +13,7 @@ public class BaseHealth : MonoBehaviour
     public TMP_Text totalGoldText;
 
     [Header("Leaderboard")]
-    public UGSRankingManager rankingManager;
+    public string leaderboardId = "High_Score";
 
     private bool isDestroyed = false;
 
@@ -46,11 +46,9 @@ public class BaseHealth : MonoBehaviour
     {
         if (healthText != null)
         {
-            healthText.text = "HP :"+ health + " / " + maxHealth;
+            healthText.text = "HP :" + health + " / " + maxHealth;
         }
     }
-
-
 
     async void PlayerLose()
     {
@@ -68,17 +66,20 @@ public class BaseHealth : MonoBehaviour
 
         if (totalGoldText != null)
         {
-            totalGoldText.text =
-                "Total Gold Collected: " + totalGold;
+            totalGoldText.text = "Total Gold Collected: " + totalGold;
         }
 
         Time.timeScale = 0f;
 
-        if (rankingManager != null)
+        try
         {
-            await rankingManager.SubmitScoreAsync(totalGold);
+            await UGSManager.InitializeAsync();
+            await LeaderboardsService.Instance.AddPlayerScoreAsync(leaderboardId, totalGold);
+            Debug.Log("Submitted gold score from gameplay scene: " + totalGold);
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError("Failed to submit gold score: " + e.Message);
         }
     }
-
-
 }

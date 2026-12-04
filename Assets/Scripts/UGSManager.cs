@@ -5,7 +5,25 @@ using UnityEngine;
 
 public static class UGSManager
 {
-    public static async Task InitializeAsync()
+    private static Task _initTask;
+
+    public static Task InitializeAsync()
+    {
+        if (UnityServices.State == ServicesInitializationState.Initialized &&
+            AuthenticationService.Instance.IsSignedIn)
+        {
+            return Task.CompletedTask;
+        }
+
+        if (_initTask == null || _initTask.IsFaulted || _initTask.IsCanceled)
+        {
+            _initTask = InitializeInternalAsync();
+        }
+
+        return _initTask;
+    }
+
+    private static async Task InitializeInternalAsync()
     {
         if (UnityServices.State == ServicesInitializationState.Uninitialized)
         {
@@ -22,6 +40,7 @@ public static class UGSManager
 
     public static async Task SetPlayerNameAsync(string playerName)
     {
+        await InitializeAsync();
         await AuthenticationService.Instance.UpdatePlayerNameAsync(playerName);
         Debug.Log($"Player Name: {AuthenticationService.Instance.PlayerName}");
     }

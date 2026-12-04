@@ -9,7 +9,7 @@ public class PlayerNameUI : MonoBehaviour
     public TMP_InputField nameInput;
     public Button saveButton;
     public TMP_Text statusText;
-    public GameObject signinPanel; // Assign the "Signin" GameObject here
+    public GameObject signinPanel;
 
     private const string HasSetNameKey = "HasSetPlayerName";
     private bool isSaving = false;
@@ -18,7 +18,6 @@ public class PlayerNameUI : MonoBehaviour
     {
         saveButton.interactable = false;
 
-        // Fast local check before async call so it doesn't flash on reload
         bool alreadyCompletedLocally = PlayerPrefs.GetInt(HasSetNameKey, 0) == 1;
         if (alreadyCompletedLocally && signinPanel != null)
         {
@@ -29,7 +28,6 @@ public class PlayerNameUI : MonoBehaviour
         {
             await UGSManager.InitializeAsync();
 
-            // Load existing registered name
             string savedName = UGSManager.PlayerName;
 
             if (!string.IsNullOrEmpty(savedName))
@@ -39,7 +37,6 @@ public class PlayerNameUI : MonoBehaviour
                 if (statusText != null)
                     statusText.text = "Username: " + savedName;
 
-                // Player already has a name, so keep Signin hidden
                 if (signinPanel != null)
                     signinPanel.SetActive(false);
             }
@@ -61,7 +58,6 @@ public class PlayerNameUI : MonoBehaviour
             if (statusText != null)
                 statusText.text = "Connection failed. Try again.";
 
-            // Keep button usable if offline/failed and panel is shown
             saveButton.interactable = true;
         }
     }
@@ -88,6 +84,20 @@ public class PlayerNameUI : MonoBehaviour
 
             await UGSManager.SetPlayerNameAsync(playerName);
 
+            int initialGold = GoldManager.Instance != null ? GoldManager.Instance.totalGoldCollected : 0;
+
+            if (UGSRankingManager.Instance != null)
+            {
+                await UGSRankingManager.Instance.SubmitScoreAsync(initialGold);
+            }
+            else
+            {
+                await Unity.Services.Leaderboards.LeaderboardsService.Instance.AddPlayerScoreAsync(
+                    "High_Score",
+                    initialGold
+                );
+            }
+
             PlayerPrefs.SetInt(HasSetNameKey, 1);
             PlayerPrefs.Save();
 
@@ -111,6 +121,7 @@ public class PlayerNameUI : MonoBehaviour
             isSaving = false;
             saveButton.interactable = true;
         }
+
     }
 
     // Optional: call from a "Reset / Change Name" button if you want to test or let players edit
