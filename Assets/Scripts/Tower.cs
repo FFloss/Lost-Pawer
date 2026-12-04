@@ -33,6 +33,14 @@ public class Tower : MonoBehaviour
     public float rotationSpeed = 8f;
     public Transform rotatingPart;
 
+    [Header("Sound Effects")]
+    public AudioClip shootSFX;
+    public AudioClip upgradeSFX;
+    public AudioClip sellSFX;
+
+    [Range(0f, 1f)]
+    public float sfxVolume = 1f;
+
     public void SetPurchaseCost(int cost)
     {
         totalGoldSpent = cost;
@@ -51,6 +59,7 @@ public class Tower : MonoBehaviour
 
         Debug.Log("Tower sold! Refund: " + refund);
 
+        PlaySFX(sellSFX);
         Destroy(gameObject);
     }
 
@@ -104,7 +113,17 @@ public class Tower : MonoBehaviour
         ShowRange(false);
     }
 
-
+    void PlaySFX(AudioClip clip)
+    {
+        if (clip != null)
+        {
+            AudioSource.PlayClipAtPoint(
+                clip,
+                transform.position,
+                sfxVolume
+            );
+        }
+    }
     void Update()
     {
         GameObject target = FindClosestEnemy();
@@ -166,6 +185,7 @@ public class Tower : MonoBehaviour
         {
             projectile.SetTarget(target, CurrentDamage);
         }
+        PlaySFX(shootSFX);
     }
 
     public void Upgrade()
@@ -191,6 +211,7 @@ public class Tower : MonoBehaviour
         DrawRange();
 
         Debug.Log("Tower upgraded to Tier " + currentTier);
+        PlaySFX(upgradeSFX);
     }
 
     public int GetNextUpgradeCost()

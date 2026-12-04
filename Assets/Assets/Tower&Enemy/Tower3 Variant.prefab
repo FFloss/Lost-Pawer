@@ -631,6 +631,18 @@ PrefabInstance:
       value: Tower3 Variant
       objectReference: {fileID: 0}
     - target: {fileID: 6757820795792737839, guid: 3f126911f601f3843bef1713173455aa, type: 3}
+      propertyPath: shootSFX
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6757820795792737839, guid: 3f126911f601f3843bef1713173455aa, type: 3}
+      propertyPath: sfxVolume
+      value: 0.66
+      objectReference: {fileID: 0}
+    - target: {fileID: 6757820795792737839, guid: 3f126911f601f3843bef1713173455aa, type: 3}
+      propertyPath: towerTypeId
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6757820795792737839, guid: 3f126911f601f3843bef1713173455aa, type: 3}
       propertyPath: projectilePrefab
       value: 
       objectReference: {fileID: 3343764640356205540, guid: 80ff3587505042643b0101946589f53f, type: 3}

@@ -36,10 +36,8 @@ public class EnemyHealth : MonoBehaviour
 
         if (baseHealth != null)
         {
-            // Damage base based on remaining enemy HP
             baseHealth.TakeDamage(health);
 
-            // Destroy enemy after reaching base
             Destroy(gameObject);
         }
     }

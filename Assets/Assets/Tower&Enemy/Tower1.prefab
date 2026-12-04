@@ -387,6 +387,10 @@ MonoBehaviour:
   sellRefundPercent: 70
   rotationSpeed: 8
   rotatingPart: {fileID: 0}
+  shootSFX: {fileID: 8300000, guid: 6112ac7521f76c94f82ee1890bc2d95d, type: 3}
+  upgradeSFX: {fileID: 8300000, guid: 42b6295bc94e63440ab9d81797eea46b, type: 3}
+  sellSFX: {fileID: 8300000, guid: 5dcf542f88caf414283c7e710f5349f2, type: 3}
+  sfxVolume: 0.92
 --- !u!1 &6030931890276072129
 GameObject:
   m_ObjectHideFlags: 0

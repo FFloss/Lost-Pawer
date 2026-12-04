@@ -1371,6 +1371,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tower1
       objectReference: {fileID: 0}
+    - target: {fileID: 5538889140192620784, guid: 3f126911f601f3843bef1713173455aa, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6160172845022420659, guid: 3f126911f601f3843bef1713173455aa, type: 3}
       propertyPath: m_IsActive
       value: 0

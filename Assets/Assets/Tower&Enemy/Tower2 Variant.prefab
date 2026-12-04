@@ -631,6 +631,10 @@ PrefabInstance:
       value: Tower2 Variant
       objectReference: {fileID: 0}
     - target: {fileID: 6757820795792737839, guid: 3f126911f601f3843bef1713173455aa, type: 3}
+      propertyPath: shootSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 5729cdd0596fe804f92fe4b98d2b8793, type: 3}
+    - target: {fileID: 6757820795792737839, guid: 3f126911f601f3843bef1713173455aa, type: 3}
       propertyPath: towerTypeId
       value: 1
       objectReference: {fileID: 0}
